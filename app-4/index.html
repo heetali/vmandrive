@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VMAN Drive | Premium Vehicle Rental</title>
+  <meta name="description" content="Advanced futuristic car and bike rental platform" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="introOverlay" class="intro-overlay">
+    <div class="intro-core">
+      <p class="eyebrow">VMAN Drive Launch</p>
+      <h2 id="introText">Your Ride. Your Rules.</h2>
+      <button id="enterSite" class="btn primary ripple">Enter Experience</button>
+    </div>
+  </div>
+
+  <div class="noise-overlay"></div>
+
+  <header class="topbar glass reveal">
+    <div class="brand">
+      <span class="brand-mark">VM</span>
+      <div>
+        <h1>VMAN Drive</h1>
+        <p>Future Mobility Platform</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#fleet">Fleet</a>
+      <a href="#booking">Book</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <div class="toggles">
+      <button id="themeToggle" class="switch" aria-label="Theme toggle"><span></span></button>
+      <button id="neonToggle" class="icon-btn">Neon</button>
+      <button id="luxuryToggle" class="luxury-btn">Luxury Mode</button>
+      <button id="soundToggle" class="icon-btn" aria-label="Toggle sound">Sound</button>
+      <button id="notifToggle" class="icon-btn" aria-label="Notifications">Bell</button>
+      <button id="authToggle" class="btn primary">Login</button>
+    </div>
+  </header>
+
+  <aside id="notificationPanel" class="notification-panel glass hidden">
+    <h3>Notifications</h3>
+    <ul id="notificationList"></ul>
+  </aside>
+
+  <section class="hero" id="home">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="https://cdn.coverr.co/videos/coverr-driving-a-luxury-car-1561332673865?download=1080p" type="video/mp4" />
+    </video>
+    <div class="hero-gradient"></div>
+    <div class="hero-content reveal">
+      <p id="welcomeBanner" class="welcome-banner">Welcome back, Heetali</p>
+      <p class="eyebrow">Ultra-Premium Car and Bike Rentals</p>
+      <h2>Book. Track. Experience.</h2>
+      <p>Ultra-real flow with AI recommendations, map pickup intelligence, live ride tracking, and premium booking UX.</p>
+      <div class="hero-cta">
+        <a class="btn primary ripple" href="#fleet">Explore Fleet</a>
+        <button id="voiceSearchBtn" class="btn ghost ripple">Voice Search</button>
+      </div>
+      <div id="voiceResult" class="voice-result">Try saying: cheap electric bike</div>
+      <div class="social-proof">
+        <span id="bookedToday">23 people booked this today</span>
+        <span>4.9 rating from 2,000 users</span>
+      </div>
+    </div>
+    <div class="hero-stats glass reveal">
+      <article><h3>500+</h3><p>Vehicles</p></article>
+      <article><h3>4.9</h3><p>User score</p></article>
+      <article><h3>5 min</h3><p>Nearest dispatch</p></article>
+    </div>
+    <div class="booking-ticker glass">
+      <p id="liveTicker">Rahul just booked a BMW X5</p>
+    </div>
+    <div class="scroll-car" id="scrollCar">CAR</div>
+  </section>
+
+  <main>
+    <section id="fleet" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Smart Vehicle Listing</p>
+        <h3>Recommended For You</h3>
+      </div>
+
+      <div class="filter-grid glass reveal">
+        <label>
+          Max Price / Day: <span id="priceValue">220</span>
+          <input id="priceRange" type="range" min="20" max="450" value="220" />
+        </label>
+        <label>
+          Vehicle Type
+          <select id="typeFilter">
+            <option value="all">All</option>
+            <option value="car">Car</option>
+            <option value="bike">Bike</option>
+            <option value="luxury">Luxury</option>
+            <option value="electric">Electric</option>
+            <option value="suv">SUV</option>
+          </select>
+        </label>
+        <label>
+          Availability
+          <select id="availabilityFilter">
+            <option value="all">All</option>
+            <option value="available">Available now</option>
+            <option value="busy">Busy</option>
+          </select>
+        </label>
+        <label>
+          Search Intent
+          <input id="intentInput" type="text" placeholder="cheap, premium, weekend" />
+        </label>
+        <button id="clearFilters" class="btn ghost ripple">Reset</button>
+      </div>
+
+      <div id="predictiveStrip" class="predictive-strip glass reveal"></div>
+
+      <div class="smart-row reveal">
+        <article class="glass smart-card">
+          <h4>Recommended for You</h4>
+          <div id="recommendedList" class="mini-list"></div>
+        </article>
+        <article class="glass smart-card">
+          <h4>Trending Vehicles</h4>
+          <div id="trendingList" class="mini-list"></div>
+        </article>
+        <article class="glass smart-card">
+          <h4>People Also Booked</h4>
+          <div id="alsoBookedList" class="mini-list"></div>
+        </article>
+      </div>
+
+      <div id="aiSuggestion" class="ai-suggestion glass reveal"></div>
+      <div id="vehicleGrid" class="vehicle-grid"></div>
+
+      <div class="compare-box glass reveal">
+        <div>
+          <p class="eyebrow">Compare Vehicles</p>
+          <h4>Side-by-Side Specs</h4>
+        </div>
+        <button id="clearCompare" class="btn ghost ripple">Clear Compare</button>
+      </div>
+      <div id="compareArea" class="compare-area"></div>
+
+      <div class="recently-viewed reveal">
+        <p class="eyebrow">Recently Viewed</p>
+        <div id="recentList" class="recent-list"></div>
+      </div>
+    </section>
+
+    <section id="engagement" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Gamified Experience</p>
+        <h3>Rewards, Spins, and Mystery Deals</h3>
+      </div>
+      <div class="engagement-grid">
+        <article class="glass reveal">
+          <h4>Daily Login Reward</h4>
+          <p id="dailyRewardText">Claim today reward points.</p>
+          <button id="claimReward" class="btn primary ripple">Claim Reward</button>
+        </article>
+        <article class="glass reveal">
+          <h4>Spin the Wheel</h4>
+          <div class="wheel-wrap"><div id="spinWheel" class="wheel"></div></div>
+          <button id="spinBtn" class="btn ghost ripple">Spin Now</button>
+          <p id="spinResult"></p>
+        </article>
+        <article class="glass reveal">
+          <h4>Unlock Mystery Deal</h4>
+          <button id="mysteryDeal" class="btn primary ripple">Unlock</button>
+          <p id="mysteryText">A hidden discount is waiting.</p>
+          <div class="level-progress"><div id="bookingProgress"></div></div>
+          <small>2 more bookings -> 20% OFF</small>
+        </article>
+      </div>
+    </section>
+
+    <section id="stories" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Story Mode</p>
+        <h3>Today Picks and Offers</h3>
+      </div>
+      <div class="story-strip reveal" id="storyStrip">
+        <button class="story-card" data-story="Top Picks">Today Top Picks</button>
+        <button class="story-card" data-story="Luxury Deals">Luxury Deals</button>
+        <button class="story-card" data-story="Weekend Offers">Weekend Offers</button>
+      </div>
+    </section>
+
+    <section id="ratings" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Ride Rating Fun</p>
+        <h3>How was your ride?</h3>
+      </div>
+      <div class="ratings-wrap glass reveal">
+        <div class="emoji-row">
+          <button class="emoji-rate" data-rate="love">😍</button>
+          <button class="emoji-rate" data-rate="neutral">😐</button>
+          <button class="emoji-rate" data-rate="bad">😡</button>
+        </div>
+        <p id="ratingFeedback">Rate your latest ride and earn bonus points.</p>
+      </div>
+    </section>
+
+    <section id="explore" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Explore Mode</p>
+        <h3>Nearby Vehicles Map</h3>
+      </div>
+      <div class="explore-map glass reveal" id="exploreMap"></div>
+    </section>
+
+    <section id="booking" class="section booking-layout">
+      <div class="booking-left">
+        <div class="section-head reveal">
+          <p class="eyebrow">Ultra-Real Booking Experience</p>
+          <h3>4-Step Live Booking Flow</h3>
+        </div>
+
+        <div class="wizard-progress glass reveal">
+          <div class="wizard-steps" id="wizardSteps">
+            <span class="active">1. Vehicle</span>
+            <span>2. Location</span>
+            <span>3. Time</span>
+            <span>4. Payment</span>
+          </div>
+          <div class="wizard-bar"><div id="wizardBar"></div></div>
+        </div>
+
+        <div class="booking-card glass reveal">
+          <div class="booking-step" data-step="1">
+            <h4>Select Vehicle</h4>
+            <label>Vehicle<select id="bookingVehicle"></select></label>
+            <div id="vehicleAvailability" class="hint-box"></div>
+          </div>
+
+          <div class="booking-step hidden" data-step="2">
+            <h4>Choose Pickup and Drop (Map UI)</h4>
+            <div class="map-panel">
+              <div id="mapCanvas" class="map-canvas"></div>
+              <div class="map-insights">
+                <p id="distanceText">Distance: 0 km</p>
+                <p id="nearVehicleText">Nearest available vehicle: --</p>
+                <p id="fastAvailability" class="accent">Vehicle available near you in 5 mins</p>
+                <div class="heatmap" id="heatmap"></div>
+              </div>
+            </div>
+            <label>Pickup<select id="pickupSelect"></select></label>
+            <label>Drop<select id="dropSelect"></select></label>
+          </div>
+
+          <div class="booking-step hidden" data-step="3">
+            <h4>Select Time</h4>
+            <div class="date-time-grid">
+              <label>Start Date and Time<input id="startTime" type="datetime-local" /></label>
+              <label>End Date and Time<input id="endTime" type="datetime-local" /></label>
+            </div>
+            <div class="calendar-card">
+              <h4>Interactive Availability Calendar</h4>
+              <div id="calendarGrid" class="calendar-grid"></div>
+            </div>
+          </div>
+
+          <div class="booking-step hidden" data-step="4">
+            <h4>Payment</h4>
+            <div class="pay-options" id="payOptions">
+              <button data-method="UPI" class="pay-option active">UPI</button>
+              <button data-method="Card" class="pay-option">Card</button>
+              <button data-method="Wallet" class="pay-option">Wallet</button>
+            </div>
+            <div class="otp-box" id="otpBox">
+              <p>OTP Verification</p>
+              <div class="otp-row">
+                <input id="otpInput" type="text" maxlength="6" placeholder="Enter 6-digit OTP" />
+                <button id="verifyOtp" class="btn ghost ripple">Verify</button>
+              </div>
+              <small>Use 123456 for demo success</small>
+            </div>
+          </div>
+
+          <div class="wizard-actions">
+            <button id="prevStep" class="btn ghost ripple">Back</button>
+            <button id="nextStep" class="btn primary ripple">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="booking-right">
+        <div class="pricing-card glass reveal">
+          <h4>Live Price Breakdown</h4>
+          <label>
+            Coupon Code
+            <div class="coupon-row">
+              <input id="couponInput" type="text" placeholder="Try VX20 or WEEKEND10" />
+              <button id="applyCoupon" class="btn primary ripple">Apply</button>
+            </div>
+          </label>
+          <div class="pricing-panel">
+            <p>Base: <span id="baseCost">$0</span></p>
+            <p>Taxes: <span id="taxCost">$0</span></p>
+            <p>Insurance: <span id="insuranceCost">$0</span></p>
+            <p>Surge: <span id="surgeCost">x1.00</span></p>
+            <p>Discount: <span id="discountCost">-$0</span></p>
+            <h4>Final Total: <span id="totalCost">$0</span></h4>
+          </div>
+          <div id="predictiveHint" class="predictive-hint"></div>
+          <button id="confirmBooking" class="btn primary ripple wide">Confirm Booking</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">User Dashboard</p>
+        <h3>Ride Control Center</h3>
+      </div>
+      <div class="dashboard-grid">
+        <article class="glass reveal">
+          <h4>My Bookings</h4>
+          <ul id="activeBookings"></ul>
+        </article>
+        <article class="glass reveal">
+          <h4>Active Ride</h4>
+          <p id="rideTimer">00:00:00</p>
+          <button id="startRideTimer" class="btn ghost ripple">Start Ride Timer</button>
+        </article>
+        <article class="glass reveal">
+          <h4>History</h4>
+          <ul id="bookingHistory"></ul>
+        </article>
+        <article class="glass reveal">
+          <h4>Saved Vehicles</h4>
+          <ul id="wishlist"></ul>
+        </article>
+        <article class="glass reveal">
+          <h4>Ride Stats</h4>
+          <p>Total Distance: <span id="statDistance">0 km</span></p>
+          <p>Total Spent: <span id="statSpent">$0</span></p>
+          <button id="rebookBtn" class="btn primary ripple">Rebook Last Ride</button>
+        </article>
+        <article class="glass reveal">
+          <h4>Loyalty Level</h4>
+          <div id="levelBadge" class="level-badge">Bronze</div>
+          <div class="level-progress"><div id="levelProgress"></div></div>
+          <p id="pointsText">Points: 0 / 100</p>
+          <p><span class="badge verified">ID VERIFIED</span> Premium Member</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="verification">
+      <div class="section-head reveal">
+        <p class="eyebrow">ID Verification</p>
+        <h3>AI KYC Simulation</h3>
+      </div>
+      <div class="verify-grid">
+        <div id="dropZone" class="drop-zone glass reveal">
+          <p>Drag and drop driving license</p>
+          <input id="licenseInput" type="file" accept="image/*" hidden />
+          <button class="btn ghost ripple" id="uploadBtn">Upload License</button>
+          <div class="scan-wrap">
+            <div id="scanLine" class="scan-line"></div>
+          </div>
+          <div class="progress-wrap"><div id="verifyProgress" class="progress-bar"></div></div>
+          <p>Status: <span id="verifyStatus" class="status pending">Pending</span></p>
+        </div>
+        <div class="preview-card glass reveal">
+          <h4>Real-Time Preview</h4>
+          <img id="licensePreview" src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=800&q=80" alt="License Preview" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="payment">
+      <div class="section-head reveal">
+        <p class="eyebrow">Advanced Payment</p>
+        <h3>Secure Checkout Experience</h3>
+      </div>
+      <div class="payment-grid">
+        <div class="glass reveal">
+          <h4>Invoice</h4>
+          <div id="invoiceBox" class="invoice-box"></div>
+          <img id="qrCode" alt="Booking QR" loading="lazy" />
+        </div>
+      </div>
+      <div id="paymentSuccess" class="payment-success hidden">
+        <div class="success-card glass">
+          <h3>Payment Successful</h3>
+          <p>Vehicle locked and ready.</p>
+          <div class="confirm-road"><div id="confirmCar" class="confirm-car">CAR</div></div>
+          <div id="confettiLayer" class="confetti-layer"></div>
+          <div class="checkmark">OK</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracking" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Live Ride Tracking</p>
+        <h3>Uber-Style Journey Progress</h3>
+      </div>
+      <div class="tracking-card glass reveal">
+        <div class="track-stages" id="trackStages">
+          <span class="active">Booking confirmed</span>
+          <span>Vehicle assigned</span>
+          <span>Driver on the way</span>
+          <span>Ride started</span>
+          <span>Ride completed</span>
+        </div>
+        <div class="road">
+          <div class="road-line"></div>
+          <div id="trackCar" class="track-car">CAR</div>
+        </div>
+        <div class="track-progress"><div id="trackBar"></div></div>
+        <button id="simulateTracking" class="btn ghost ripple">Advance Tracking</button>
+      </div>
+    </section>
+
+    <section id="premium" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Premium Features</p>
+        <h3>360 Viewer, Interior Toggle, Zoom</h3>
+      </div>
+      <div class="premium-grid">
+        <div class="glass reveal">
+          <h4>360 Degree Vehicle View</h4>
+          <img id="viewerImage" src="" alt="360 Vehicle View" loading="lazy" />
+          <div class="viewer-controls">
+            <input id="viewerRange" type="range" min="0" max="7" value="0" />
+            <button id="interiorToggle" class="btn ghost ripple">Interior View</button>
+            <input id="zoomRange" type="range" min="1" max="1.5" step="0.05" value="1" />
+          </div>
+          <small>Drag on image to rotate frame sequence</small>
+        </div>
+        <div class="glass reveal">
+          <h4>Predictive Demand</h4>
+          <p id="urgencyText"></p>
+          <div id="demandGraph" class="bar-graph"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="chatbotFab" class="chatbot-fab">AI</div>
+  <div id="chatbotPanel" class="chatbot-panel glass hidden">
+    <h4>VMAN Assistant</h4>
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button class="suggest-chip">Budget rides?</button>
+      <button class="suggest-chip">Best SUV today</button>
+      <button class="suggest-chip">Weekend deal</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-row">
+      <input id="chatInput" type="text" placeholder="Ask pricing, availability, or suggestions" />
+      <button id="chatSend" class="btn primary ripple">Send</button>
+    </div>
+  </div>
+
+  <div id="storyModal" class="modal hidden">
+    <div class="modal-card glass story-modal-card">
+      <button id="closeStory" class="icon-btn">X</button>
+      <h3 id="storyTitle">Top Picks</h3>
+      <div id="storySlides" class="story-slides"></div>
+    </div>
+  </div>
+
+  <div id="luckyPopup" class="lucky-popup hidden">
+    <p>Lucky You! Secret 12% discount unlocked.</p>
+  </div>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card glass">
+      <button id="closeAuth" class="icon-btn">X</button>
+      <div class="auth-tabs">
+        <button data-auth="login" class="active">Login</button>
+        <button data-auth="signup">Signup</button>
+      </div>
+      <form id="authForm">
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required />
+        <input id="nameField" type="text" placeholder="Full name" class="hidden" />
+        <button class="btn primary ripple wide" type="submit">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="loader" class="page-loader">
+    <div class="ring"></div>
+    <p>Launching premium experience...</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

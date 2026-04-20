@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VMAN Drive Admin | Premium SaaS Panel</title>
+  <meta name="description" content="Premium vehicle rental admin dashboard" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card glass pop-in">
+      <p class="eyebrow">VMAN Drive Admin Access</p>
+      <h1>Control Rental Intelligence</h1>
+      <p class="muted">Sign in to manage vehicles, bookings, payments, and analytics.</p>
+      <form id="loginForm" class="auth-form">
+        <input id="adminEmail" type="email" placeholder="admin@vmandrive.com" required />
+        <input id="adminPassword" type="password" placeholder="Password" required />
+        <select id="adminRole">
+          <option value="Admin">Admin</option>
+          <option value="Manager">Manager</option>
+        </select>
+        <button class="btn primary ripple" type="submit">Enter Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar glass">
+      <div class="brand">
+        <span class="logo">VM</span>
+        <div>
+          <h2>VMAN Drive</h2>
+          <p>Admin Suite</p>
+        </div>
+      </div>
+      <button id="sidebarCollapse" class="icon-btn">Toggle</button>
+      <nav id="navMenu">
+        <button class="nav-item active" data-section="overview">Overview</button>
+        <button class="nav-item" data-section="vehicles">Vehicle Management</button>
+        <button class="nav-item" data-section="bookings">Bookings</button>
+        <button class="nav-item" data-section="users">Users & KYC</button>
+        <button class="nav-item" data-section="payments">Payments</button>
+        <button class="nav-item" data-section="tracking">Live Tracking</button>
+        <button class="nav-item" data-section="analytics">Analytics</button>
+        <button class="nav-item" data-section="settings">Settings</button>
+      </nav>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar glass">
+        <div>
+          <h3 id="pageTitle">Dashboard Overview</h3>
+          <p class="muted" id="subTitle">Real-time business intelligence</p>
+        </div>
+        <div class="top-actions">
+          <button id="themeToggle" class="switch" aria-label="Toggle theme"><span></span></button>
+          <button id="soundToggle" class="icon-btn">Sound On</button>
+          <button id="aiCommandBtn" class="btn primary ripple">AI Command</button>
+          <button id="luxuryToggle" class="icon-btn">Luxury</button>
+          <button id="notifBtn" class="icon-btn">Alerts</button>
+          <button id="logoutBtn" class="btn ghost ripple">Logout</button>
+        </div>
+        <div id="notifPanel" class="notif-panel glass hidden">
+          <h4>Notifications</h4>
+          <ul id="notifList"></ul>
+        </div>
+      </header>
+
+      <section id="overview" class="view active">
+        <div class="metric-grid" id="metricGrid">
+          <article class="metric-card glass"><p>Total Revenue</p><h2 id="mRevenue">$0</h2></article>
+          <article class="metric-card glass"><p>Total Bookings</p><h2 id="mBookings">0</h2></article>
+          <article class="metric-card glass"><p>Active Rentals</p><h2 id="mActive">0</h2></article>
+          <article class="metric-card glass"><p>Available Vehicles</p><h2 id="mAvailable">0</h2></article>
+        </div>
+
+        <div class="chart-grid">
+          <article class="glass chart-card">
+            <h4>Daily and Monthly Revenue</h4>
+            <canvas id="revenueChart" width="900" height="280"></canvas>
+          </article>
+          <article class="glass chart-card">
+            <h4>Vehicle Usage</h4>
+            <canvas id="usageChart" width="420" height="280"></canvas>
+          </article>
+          <article class="glass chart-card full">
+            <h4>Booking Trends</h4>
+            <canvas id="bookingChart" width="900" height="260"></canvas>
+          </article>
+        </div>
+
+        <div class="insight-grid">
+          <article class="glass">
+            <h4>Smart Insights</h4>
+            <ul id="insightList"></ul>
+          </article>
+          <article class="glass">
+            <h4>High Demand Slots</h4>
+            <div id="slotChips" class="chips"></div>
+          </article>
+        </div>
+
+        <div class="ops-grid">
+          <article class="glass command-center" id="aiCommandCenter">
+            <div class="section-head-row compact">
+              <h4>AI Command Center</h4>
+              <p class="muted">Type actions like "verify pending kyc" or "show failed payments"</p>
+            </div>
+            <div class="row-actions wrap">
+              <input id="aiCommandInput" type="text" placeholder="Run command..." />
+              <button id="runAiCommand" class="btn primary ripple">Execute</button>
+            </div>
+            <div id="aiQuickActions" class="chips">
+              <span data-command="verify pending kyc">Verify KYC</span>
+              <span data-command="show failed payments">Failed Payments</span>
+              <span data-command="increase surge 10">Surge +10%</span>
+              <span data-command="show demand forecast">Demand Forecast</span>
+            </div>
+            <div id="aiResponse" class="ai-response muted">Ready for admin instructions.</div>
+          </article>
+
+          <article class="glass">
+            <h4>Live Activity Feed</h4>
+            <ul id="activityFeed" class="activity-feed"></ul>
+          </article>
+        </div>
+
+        <div class="ops-grid">
+          <article class="glass">
+            <h4>System Health Dashboard</h4>
+            <div class="health-list">
+              <div><p>API Health <strong id="apiHealthValue">99%</strong></p><div class="meter"><span id="apiHealthBar"></span></div></div>
+              <div><p>Payment Gateway <strong id="paymentHealthValue">97%</strong></p><div class="meter"><span id="paymentHealthBar"></span></div></div>
+              <div><p>Tracking Uptime <strong id="trackingHealthValue">96%</strong></p><div class="meter"><span id="trackingHealthBar"></span></div></div>
+            </div>
+          </article>
+
+          <article class="glass">
+            <h4>Custom Widget Board (Drag and Drop)</h4>
+            <div id="widgetBoard" class="widget-board">
+              <div class="widget" draggable="true" data-widget="w-revenue">Revenue Pulse</div>
+              <div class="widget" draggable="true" data-widget="w-demand">Demand Radar</div>
+              <div class="widget" draggable="true" data-widget="w-risk">Risk Flags</div>
+              <div class="widget" draggable="true" data-widget="w-loyalty">Loyalty Growth</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="vehicles" class="view">
+        <div class="section-head-row">
+          <h4>Vehicle Management</h4>
+          <div class="row-actions">
+            <input id="vehicleSearch" type="text" placeholder="Search vehicle" />
+            <select id="vehicleTypeFilter">
+              <option value="all">All types</option>
+              <option value="car">Car</option>
+              <option value="bike">Bike</option>
+              <option value="luxury">Luxury</option>
+              <option value="electric">Electric</option>
+            </select>
+            <button id="bulkDeleteBtn" class="btn ghost ripple">Delete Selected</button>
+            <button id="addVehicleBtn" class="btn primary ripple">Add Vehicle</button>
+          </div>
+        </div>
+
+        <div class="glass table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAllVehicles" /></th>
+                <th>Vehicle</th>
+                <th>Type</th>
+                <th>Price/hr</th>
+                <th>Price/day</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vehicleTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bookings" class="view">
+        <div class="section-head-row">
+          <h4>Booking Management</h4>
+          <button id="simulateBooking" class="btn ghost ripple">Simulate New Booking</button>
+        </div>
+        <div class="glass table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>User</th>
+                <th>Vehicle</th>
+                <th>Date</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="bookingTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="users" class="view">
+        <div class="section-head-row">
+          <h4>User and ID Verification</h4>
+          <input id="userSearch" type="text" placeholder="Search users" />
+        </div>
+        <div class="split-grid">
+          <div class="glass table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>License</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="userTable"></tbody>
+            </table>
+          </div>
+          <div class="glass preview-card">
+            <h4>ID Preview</h4>
+            <img id="kycPreview" alt="ID Preview" loading="lazy" />
+            <p id="kycMeta" class="muted"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="payments" class="view">
+        <div class="section-head-row">
+          <h4>Payments and Transactions</h4>
+          <button id="exportCsvBtn" class="btn ghost ripple">Export CSV</button>
+        </div>
+        <div class="payment-summary">
+          <article class="glass"><p>Success</p><h3 id="paySuccess">0</h3></article>
+          <article class="glass"><p>Pending</p><h3 id="payPending">0</h3></article>
+          <article class="glass"><p>Failed</p><h3 id="payFailed">0</h3></article>
+        </div>
+        <div class="glass table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Txn ID</th>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Invoice</th>
+                <th>Refund</th>
+              </tr>
+            </thead>
+            <tbody id="paymentTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tracking" class="view">
+        <div class="section-head-row">
+          <h4>Live Vehicle Tracking</h4>
+          <button id="moveVehiclesBtn" class="btn ghost ripple">Refresh Movement</button>
+        </div>
+        <div class="glass track-map" id="trackMap"></div>
+      </section>
+
+      <section id="analytics" class="view">
+        <div class="section-head-row">
+          <h4>Analytics and Reports</h4>
+          <div class="row-actions">
+            <input id="dateRange" type="text" placeholder="Date range (e.g. Apr 1 - Apr 30)" />
+            <select id="analyticType">
+              <option value="all">All Types</option>
+              <option value="car">Car</option>
+              <option value="bike">Bike</option>
+              <option value="luxury">Luxury</option>
+              <option value="electric">Electric</option>
+            </select>
+            <button id="applyReportFilter" class="btn primary ripple">Apply</button>
+          </div>
+        </div>
+        <div class="insight-grid">
+          <article class="glass">
+            <h4>Most Rented Vehicles</h4>
+            <ul id="mostRented"></ul>
+          </article>
+          <article class="glass">
+            <h4>Peak Booking Hours</h4>
+            <ul id="peakHours"></ul>
+          </article>
+        </div>
+
+        <div class="insight-grid">
+          <article class="glass">
+            <h4>Demand Forecast Timeline</h4>
+            <ul id="timelineList" class="timeline-list"></ul>
+          </article>
+          <article class="glass">
+            <h4>Growth Goals</h4>
+            <ul id="growthGoals"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="section-head-row">
+          <h4>Settings</h4>
+        </div>
+        <div class="settings-grid">
+          <article class="glass">
+            <h4>Pricing Rules</h4>
+            <label>Base Price Multiplier<input id="baseMultiplier" type="number" step="0.1" value="1" /></label>
+            <label>Surge Multiplier<input id="surgeMultiplier" type="number" step="0.1" value="1.2" /></label>
+            <button id="savePricingRules" class="btn primary ripple">Save Rules</button>
+          </article>
+          <article class="glass">
+            <h4>Coupons</h4>
+            <div class="row-actions">
+              <input id="couponCode" type="text" placeholder="Coupon code" />
+              <input id="couponValue" type="number" placeholder="%" />
+              <button id="addCoupon" class="btn ghost ripple">Add</button>
+            </div>
+            <ul id="couponList"></ul>
+          </article>
+          <article class="glass">
+            <h4>Admin Profile</h4>
+            <label>Name<input id="adminName" type="text" value="Heetali" /></label>
+            <label>Email<input id="adminProfileEmail" type="email" value="admin@vmandrive.com" /></label>
+            <button id="saveProfile" class="btn primary ripple">Save Profile</button>
+          </article>
+
+          <article class="glass">
+            <h4>Role Management</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>Admin</th>
+                  <th>Manager</th>
+                </tr>
+              </thead>
+              <tbody id="roleTable"></tbody>
+            </table>
+          </article>
+
+          <article class="glass">
+            <h4>Document Vault</h4>
+            <div class="row-actions">
+              <input id="docUploadName" type="text" placeholder="Document name" />
+              <button id="addDoc" class="btn ghost ripple">Upload</button>
+            </div>
+            <ul id="docList" class="doc-list"></ul>
+          </article>
+
+          <article class="glass">
+            <h4>Keyboard Shortcuts</h4>
+            <ul class="shortcut-list">
+              <li><strong>/</strong> Focus AI command input</li>
+              <li><strong>Alt+1...8</strong> Jump to dashboard sections</li>
+              <li><strong>Shift+B</strong> Simulate booking</li>
+              <li><strong>Shift+M</strong> Refresh map movement</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="vehicleModal" class="modal hidden">
+    <div class="modal-card glass">
+      <button id="closeVehicleModal" class="icon-btn">X</button>
+      <h4 id="vehicleModalTitle">Add Vehicle</h4>
+      <form id="vehicleForm" class="grid-form">
+        <input id="vName" type="text" placeholder="Vehicle Name" required />
+        <select id="vType">
+          <option value="car">Car</option>
+          <option value="bike">Bike</option>
+          <option value="luxury">Luxury</option>
+          <option value="electric">Electric</option>
+        </select>
+        <input id="vPerHour" type="number" placeholder="Price/hr" required />
+        <input id="vPerDay" type="number" placeholder="Price/day" required />
+        <select id="vStatus">
+          <option value="Available">Available</option>
+          <option value="Rented">Rented</option>
+          <option value="Maintenance">Maintenance</option>
+        </select>
+        <input id="vImages" type="file" accept="image/*" multiple />
+        <div id="vImagePreview" class="preview-list"></div>
+        <button class="btn primary ripple" type="submit">Save Vehicle</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="sessionModal" class="modal hidden">
+    <div class="modal-card glass">
+      <h4>Session Timeout Warning</h4>
+      <p>Your session will expire soon due to inactivity.</p>
+      <button id="stayLoggedIn" class="btn primary ripple">Stay Logged In</button>
+    </div>
+  </div>
+
+  <div id="skeletonOverlay" class="skeleton-overlay hidden">
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
